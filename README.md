@@ -9,8 +9,8 @@ files never leave your computer. Requires Python 3.10+.
 
 ```bash
 asdf plugin add invoicesheet https://github.com/bailey3039/asdf-invoicesheet
-asdf install invoicesheet 0.1.0
-asdf global invoicesheet 0.1.0
+asdf install invoicesheet 0.1.1
+asdf global invoicesheet 0.1.1
 invoicesheet-lite ./my-invoices -o invoices.xlsx
 ```
 
@@ -23,7 +23,7 @@ chmod +x "$(asdf plugin list --urls | awk '$1=="invoicesheet"{print $2}' >/dev/n
 chmod +x "${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/invoicesheet/bin/"*
 ```
 
-then re-run `asdf install invoicesheet 0.1.0`.
+then re-run `asdf install invoicesheet 0.1.1`.
 
 ## Free lite vs full toolkit
 
