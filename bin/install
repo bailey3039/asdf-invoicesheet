@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p "$ASDF_INSTALL_PATH/bin"
+cp -R "$ASDF_DOWNLOAD_PATH/src" "$ASDF_INSTALL_PATH/src"
+python3 -m pip install --disable-pip-version-check \
+  --target "$ASDF_INSTALL_PATH/vendor" pypdf openpyxl
+cat > "$ASDF_INSTALL_PATH/bin/invoicesheet-lite" <<'SHIM'
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"
+PYTHONPATH="$here/src:$here/vendor${PYTHONPATH:+:$PYTHONPATH}" \
+  exec python3 "$here/src/invoicesheet_lite/cli.py" "$@"
+SHIM
+chmod +x "$ASDF_INSTALL_PATH/bin/invoicesheet-lite"
+  
