@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+version="${ASDF_INSTALL_VERSION:-0.1.0}"
+if [ "$version" != "0.1.0" ]; then
+  echo "invoicesheet: only version 0.1.0 is available" >&2
+  exit 1
+fi
+mkdir -p "$ASDF_DOWNLOAD_PATH"
+archive="$(mktemp)"
+trap 'rm -f "$archive"' EXIT
+# Pinned to the invoicesheet-lite 0.1.0 sdist on PyPI.
+curl -fsSL "https://files.pythonhosted.org/packages/2d/cc/f0195a67d3075337f20fb74a96e5ab0bdb7179088975b4f4df06431fda7c/invoicesheet_lite-0.1.0.tar.gz" \
+  -o "$archive"
+expected="ff837c9fea67d1a10d00f81ca8bcc6fce074a8822e4a3f28d4bb0ab1ddf29e15"
+if command -v sha256sum >/dev/null 2>&1; then
+  actual="$(sha256sum "$archive" | awk '{print $1}')"
+else
+  actual="$(shasum -a 256 "$archive" | awk '{print $1}')"
+fi
+if [ "$actual" != "$expected" ]; then
+  echo "invoicesheet: SHA256 mismatch for 0.1.0 sdist" >&2
+  exit 1
+fi
+tar -xzf "$archive" --strip-components=1 -C "$ASDF_DOWNLOAD_PATH"
