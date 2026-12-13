@@ -14,6 +14,17 @@ asdf global invoicesheet 0.1.0
 invoicesheet-lite ./my-invoices -o invoices.xlsx
 ```
 
+If `asdf plugin add` reports a permission error running the plugin scripts
+(they were initially committed without the executable bit), run once:
+
+```bash
+chmod +x "$(asdf plugin list --urls | awk '$1=="invoicesheet"{print $2}' >/dev/null; echo ~/.asdf/plugins/invoicesheet)"/bin/*
+# or, if your asdf data dir differs:
+chmod +x "${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/invoicesheet/bin/"*
+```
+
+then re-run `asdf install invoicesheet 0.1.0`.
+
 ## Free lite vs full toolkit
 
 This plugin installs the free lite CLI (up to 10 PDF files per run, basic
